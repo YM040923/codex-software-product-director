@@ -4,12 +4,15 @@
 
 它把产品范围、架构、UI/UX、安全、测试、容器部署、GitHub 仓库规范和发布门禁放在同一套强制流程中，重点减少：
 
+- 没有参考成熟项目就直接让 AI 自由设计
 - 功能堆积而缺少产品主线
 - 巨型文件和职责混杂
 - 缺少设计系统的“AI 味”UI
 - 生成器、Demo、调试代码和无关依赖残留
 - Docker、Electron、浏览器扩展和密钥存储风险
 - README、许可证、版本、CI 和发布流程不一致
+
+在新产品、陌生领域、容器工具或 UI 重设计开始前，它会先要求 Codex 根据需求搜索 GitHub，筛选产品流程、架构、UI、安全和部署参考项目，再记录可学习部分、应避免部分和独立实现边界。
 
 ## 安装
 
@@ -57,6 +60,15 @@ python .\software-product-director\scripts\quality_gate.py <repo-path> --output 
 - `READY`
 
 静态结果需要结合人工架构、安全和产品审查，不应单独作为发布依据。
+
+还包含 GitHub 参考项目发现工具：
+
+```powershell
+python .\software-product-director\scripts\github_reference_scout.py `
+  "desktop music player" `
+  --language TypeScript `
+  --output reference-candidates.md
+```
 
 ## License
 

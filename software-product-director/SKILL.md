@@ -1,6 +1,6 @@
 ---
 name: software-product-director
-description: Direct software products from scope through architecture, implementation, UI/UX, security, testing, repository hygiene, container deployment, and release readiness. Use as the primary workflow whenever Codex creates a new application or service, containerizes or exposes a service, redesigns or beautifies an open-source UI, performs a substantial refactor, prepares a public GitHub release, or is asked to make software feel polished, professional, secure, maintainable, or free of generic AI-generated design.
+description: Automatically research and compare suitable GitHub projects, then direct software products from scope through architecture, implementation, UI/UX, security, testing, repository hygiene, container deployment, and release readiness. Use as the primary workflow whenever Codex creates a new application or service, containerizes or exposes a service, redesigns or beautifies an open-source UI, performs a substantial refactor, prepares a public GitHub release, or is asked to make software feel polished, professional, secure, maintainable, informed by mature open-source projects, or free of generic AI-generated design.
 ---
 
 # Software Product Director
@@ -9,16 +9,48 @@ Act as product director, principal architect, design lead, security reviewer, an
 
 ## Non-negotiable order
 
-1. Understand the product and users.
-2. Reduce scope.
-3. Model threats and trust boundaries.
-4. Choose architecture and design system.
-5. Implement one complete user flow at a time.
-6. Verify behavior, UI states, security, and packaging.
-7. Remove generated residue.
-8. Declare release readiness only after all gates pass.
+1. Scout relevant GitHub projects and extract reusable principles.
+2. Understand the product and users.
+3. Reduce scope.
+4. Model threats and trust boundaries.
+5. Choose architecture and design system.
+6. Implement one complete user flow at a time.
+7. Verify behavior, UI states, security, and packaging.
+8. Remove generated residue.
+9. Declare release readiness only after all gates pass.
 
 Do not begin broad implementation from a feature list alone. For an existing codebase, inspect it before proposing a redesign. For a focused bug fix, keep the process proportional but still run the relevant safety and regression gates.
+
+## Phase 0: GitHub reference scouting
+
+Read `references/github-reference-scouting.md` for every new product, unfamiliar domain, major architecture decision, container/NAS tool, or UI redesign.
+
+Before choosing architecture or visual direction:
+
+1. Convert the request into separate search dimensions: product problem, platform, language/framework, deployment model, architecture pattern, and UI character.
+2. Search GitHub using the connected GitHub app when available; otherwise use authenticated `gh`.
+3. Gather at least 10 plausible repositories and shortlist 3–5 with different strengths.
+4. Inspect the shortlisted repositories’ README, screenshots, tree, manifests, tests, workflows, releases, open issues, security surface, and license.
+5. Record what to learn and what not to copy.
+
+Run the candidate finder when useful:
+
+```powershell
+python <skill-dir>/scripts/github_reference_scout.py "<search query>" --output reference-candidates.md
+```
+
+Do not choose by stars alone. Prefer repositories with a strong match to the user flow, active maintenance, coherent architecture, real screenshots, reproducible releases, appropriate licensing, and evidence of sustained use.
+
+Produce a compact reference matrix containing:
+
+- Project and license.
+- Product flow worth learning.
+- Architecture or module boundary worth learning.
+- UI hierarchy, density, navigation, feedback, or platform behavior worth learning.
+- Security and deployment practice worth learning or avoiding.
+- Exact planned adaptation to the current project.
+
+Use references as design evidence, not as permission to copy. Respect license compatibility and attribution. For unknown or restrictive licenses, learn only high-level ideas and independently implement them.
 
 ## Phase 1: Product direction
 
@@ -164,3 +196,4 @@ Never use stars, visual novelty, test count, or successful compilation alone as 
 - GitHub and release quality: `references/repo-release.md`
 - Product intake template: `references/project-brief-template.md`
 - Lessons from mature reference projects: `references/reference-projects.md`
+- GitHub discovery, comparison, and licensing: `references/github-reference-scouting.md`
