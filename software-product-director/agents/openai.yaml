@@ -1,0 +1,6 @@
+interface:
+  display_name: "软件产品总指挥"
+  short_description: "从产品范围到架构、UI、安全、测试与发布的全流程质量总指挥"
+  default_prompt: "Use $software-product-director to direct this software project from product scope through architecture, UI, security, testing, and release readiness."
+policy:
+  allow_implicit_invocation: true
