@@ -1,6 +1,6 @@
 ---
 name: software-product-director
-description: Automatically research and compare suitable GitHub projects, then direct software products from scope through architecture, implementation, UI/UX, security, testing, repository hygiene, container deployment, and release readiness. Use as the primary workflow whenever Codex creates a new application or service, containerizes or exposes a service, redesigns or beautifies an open-source UI, performs a substantial refactor, prepares a public GitHub release, or is asked to make software feel polished, professional, secure, maintainable, informed by mature open-source projects, or free of generic AI-generated design.
+description: Automatically research GitHub for suitable projects, individual features, UI interactions, architecture patterns, API or SDK calls, integrations, deployment examples, tests, fixes, and security practices, then direct software products from scope through architecture, implementation, UI/UX, security, testing, repository hygiene, container deployment, and release readiness. Use as the primary workflow whenever Codex creates a new application or service, implements a feature or unfamiliar integration, containerizes or exposes a service, redesigns or beautifies an open-source UI, performs a substantial refactor, prepares a public GitHub release, or is asked to make software polished, professional, secure, maintainable, informed by mature open-source work, or free of generic AI-generated design.
 ---
 
 # Software Product Director
@@ -9,7 +9,7 @@ Act as product director, principal architect, design lead, security reviewer, an
 
 ## Non-negotiable order
 
-1. Scout relevant GitHub projects and extract reusable principles.
+1. Mine GitHub at the right granularity and extract reusable evidence.
 2. Understand the product and users.
 3. Reduce scope.
 4. Model threats and trust boundaries.
@@ -23,20 +23,28 @@ Do not begin broad implementation from a feature list alone. For an existing cod
 
 ## Phase 0: GitHub reference scouting
 
-Read `references/github-reference-scouting.md` for every new product, unfamiliar domain, major architecture decision, container/NAS tool, or UI redesign.
+Read `references/github-reference-scouting.md` for every new product, feature, unfamiliar API/SDK call, integration, major architecture decision, container/NAS tool, bug pattern, or UI redesign.
 
 Before choosing architecture or visual direction:
 
-1. Convert the request into separate search dimensions: product problem, platform, language/framework, deployment model, architecture pattern, and UI character.
-2. Search GitHub using the connected GitHub app when available; otherwise use authenticated `gh`.
-3. Gather at least 10 plausible repositories and shortlist 3–5 with different strengths.
-4. Inspect the shortlisted repositories’ README, screenshots, tree, manifests, tests, workflows, releases, open issues, security surface, and license.
-5. Record what to learn and what not to copy.
+1. Choose the search unit: whole product, feature, interaction, architecture boundary, exact symbol/API call, integration, deployment recipe, test pattern, bug/fix, or security control.
+2. Convert the request into focused dimensions: user problem, platform, language/framework, dependency version, deployment model, architecture pattern, UI character, and exact identifiers.
+3. Search GitHub repositories, code, issues, pull requests, releases, examples, and tests using the connected GitHub app when available; otherwise use authenticated `gh`.
+4. For product/architecture/UI research, gather at least 10 plausible repositories and shortlist 3–5 with different strengths.
+5. For a specific feature or call, prefer 2–4 high-confidence implementations, including the official project or SDK examples whenever available.
+6. Inspect surrounding code, version/tag, tests, error handling, issues, security surface, and license—not only the matched line.
+7. Record what to learn, the exact source revision/path, and what not to copy.
 
 Run the candidate finder when useful:
 
 ```powershell
 python <skill-dir>/scripts/github_reference_scout.py "<search query>" --output reference-candidates.md
+```
+
+For feature, code-call, issue, or integration research:
+
+```powershell
+python <skill-dir>/scripts/github_capability_scout.py "<focused query>" --kind all --output capability-evidence.md
 ```
 
 Do not choose by stars alone. Prefer repositories with a strong match to the user flow, active maintenance, coherent architecture, real screenshots, reproducible releases, appropriate licensing, and evidence of sustained use.
@@ -49,6 +57,14 @@ Produce a compact reference matrix containing:
 - UI hierarchy, density, navigation, feedback, or platform behavior worth learning.
 - Security and deployment practice worth learning or avoiding.
 - Exact planned adaptation to the current project.
+
+For exact implementation evidence, additionally record:
+
+- Repository, commit/tag, file path, and symbol.
+- Dependency/runtime version.
+- Why the example is relevant.
+- Error cases and tests found nearby.
+- License and whether the implementation will be copied, adapted with attribution, or independently reimplemented.
 
 Use references as design evidence, not as permission to copy. Respect license compatibility and attribution. For unknown or restrictive licenses, learn only high-level ideas and independently implement them.
 

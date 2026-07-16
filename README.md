@@ -70,6 +70,16 @@ python .\software-product-director\scripts\github_reference_scout.py `
   --output reference-candidates.md
 ```
 
+GitHub 不只用于寻找完整同类应用。针对某个功能、组件、API/SDK 调用、错误、测试或集成，可以同时搜索仓库、代码和 Issue：
+
+```powershell
+python .\software-product-director\scripts\github_capability_scout.py `
+  "BrowserWindow contextIsolation" `
+  --kind all `
+  --language TypeScript `
+  --output capability-evidence.md
+```
+
 ## License
 
 MIT
