@@ -1,5 +1,8 @@
 # Software Product Director for Codex
 
+> **[项目演变与接手指南](docs/PROJECT_HISTORY.md)** · 面向 Codex 的产品开发技能。关注从界定需求、寻找合适参考到实现验证与交付，不是某个应用本身。
+
+
 一个用于指挥 Codex 完成专业软件开发的个人 Skill。
 
 它把产品范围、架构、UI/UX、安全、测试、容器部署、GitHub 仓库规范和发布门禁放在同一套强制流程中，重点减少：
